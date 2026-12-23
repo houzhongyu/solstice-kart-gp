@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solstice Kart GP — Sunlit 3D Arcade Kart Racer</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="gameCanvas"></canvas>
+    <canvas id="overlayCanvas"></canvas>
+
+    <!-- Live Racing HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div id="rankCard" class="rank-card" data-rank="1">
+          <span id="rankNum" class="rank-num">1</span><span id="rankOrd" class="rank-ord">ST</span>
+          <span class="rank-total">/8</span>
+        </div>
+        <div class="lap-card">
+          <div class="lap-label">LAP</div>
+          <div id="lapVal" class="lap-val">1 / 3</div>
+          <div id="timeVal" class="time-val">00:00.0</div>
+        </div>
+        <div id="trackPill" class="track-pill">SOLSTICE BAY</div>
+      </div>
+
+      <div class="hud-top-center">
+        <div id="itemBox" class="item-box">
+          <div class="item-ring">
+            <span id="itemIcon" class="item-icon">?</span>
+          </div>
+          <div class="item-meta">
+            <div id="itemName" class="item-name">NO ITEM</div>
+            <div id="itemCharges" class="item-charges">GRAB CRATE</div>
+          </div>
+        </div>
+        <div id="warningBanner" class="warning-banner hidden">
+          <span class="warn-pulse">⚠</span>
+          <span id="warningText">INCOMING SOLAR DART!</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="minimap-card">
+          <canvas id="minimapCanvas" width="188" height="188"></canvas>
+        </div>
+        <div class="quick-actions">
+          <button id="btnMute" class="mini-btn" title="Toggle Audio (M)">🔊 AUDIO</button>
+          <button id="btnRestart" class="mini-btn" title="Restart Race (R)">↺ RESTART</button>
+          <button id="btnMenu" class="mini-btn" title="Track Menu">☰ TRACKS</button>
+        </div>
+      </div>
+
+      <div id="centerCallout" class="center-callout hidden"></div>
+
+      <div class="hud-bottom-left">
+        <div class="controls-strip">
+          <span><b>WASD/↑↓←→</b> Drive</span>
+          <span><b>SPACE</b> Hop &amp; Drift</span>
+          <span><b>E / CLICK</b> Use Item</span>
+        </div>
+      </div>
+
+      <div class="hud-bottom-right">
+        <div class="speed-card">
+          <div id="boostTag" class="boost-tag hidden">⚡ BOOST SURGE!</div>
+          <div class="speed-row">
+            <span id="speedNum" class="speed-num">0</span>
+            <span class="speed-unit">KM/H</span>
+          </div>
+          <div class="drift-track">
+            <div id="driftFill" class="drift-fill" data-tier="0"></div>
+          </div>
+          <div id="driftBadge" class="drift-badge" data-tier="0">HOLD SPACE TO DRIFT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title & Circuit Selection Overlay -->
+    <div id="titleOverlay" class="overlay-screen">
+      <div class="title-panel">
+        <div class="eyebrow">SUNLIT MEDITERRANEAN GRAND PRIX · 8 KARTS · 3 CIRCUITS</div>
+        <h1 class="game-title">SOLSTICE <span>KART GP</span></h1>
+        <p class="game-tagline">
+          Hop into 3-tier power-drifts (Blue → Orange → Purple sparks), launch off elevated sky-ramp shortcuts,
+          and outsmart rivals with 6 comeback items &amp; crisp pre-hit telegraphs.
+        </p>
+
+        <div id="trackCards" class="track-cards"></div>
+
+        <div class="title-cta-row">
+          <button id="btnStartRace" class="primary-btn">🏁 START GRAND PRIX</button>
+          <div class="title-keys">
+            <b>WASD / Arrows</b> Steer · <b>Space / Shift</b> Drift · <b>E / Click</b> Item
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Winner's Podium & Finish Results Overlay -->
+    <div id="podiumOverlay" class="podium-overlay hidden">
+      <div class="podium-card">
+        <div class="podium-header">
+          <div id="podiumSub" class="podium-sub">SOLSTICE BAY · 3 LAPS COMPLETE</div>
+          <h2 id="podiumTitle" class="podium-title">🏆 1ST PLACE — GRAND PRIX CHAMPION!</h2>
+        </div>
+        <div id="podiumStats" class="podium-stats"></div>
+        <div id="podiumTable" class="podium-table"></div>
+        <div class="podium-actions">
+          <button id="btnNextTrack" class="primary-btn">NEXT CIRCUIT →</button>
+          <button id="btnPlayAgain" class="secondary-btn">↺ RACE AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
