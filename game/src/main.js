@@ -23,6 +23,9 @@ class SolsticeKartGame {
     this.keys = new Set();
     this.useItemPressed = false;
     this.selectedTrackIndex = 0;
+    this.cameraModes = ['chase', 'wide', 'bumper'];
+    this.cameraModeIndex = 0;
+    this.renderer.cameraMode = 'chase';
 
     this.state = {
       track: null,
@@ -138,6 +141,9 @@ class SolsticeKartGame {
         const btn = document.getElementById('btnMute');
         if (btn) btn.textContent = muted ? '🔇 MUTED' : '🔊 AUDIO';
       }
+      if (code === 'KeyC') {
+        this.cycleCameraMode();
+      }
       if (code === 'Digit1') this.startRace(0);
       if (code === 'Digit2') this.startRace(1);
       if (code === 'Digit3') this.startRace(2);
@@ -174,6 +180,18 @@ class SolsticeKartGame {
     document.getElementById('btnMenu')?.addEventListener('click', () => {
       this.loadCircuit(this.selectedTrackIndex, 'title');
     });
+    document.getElementById('btnCam')?.addEventListener('click', () => {
+      this.cycleCameraMode();
+    });
+  }
+
+  cycleCameraMode() {
+    this.cameraModeIndex = (this.cameraModeIndex + 1) % this.cameraModes.length;
+    const mode = this.cameraModes[this.cameraModeIndex];
+    this.renderer.cameraMode = mode;
+    const btn = document.getElementById('btnCam');
+    if (btn) btn.textContent = `📷 ${mode.toUpperCase()}`;
+    return mode;
   }
 
   readPlayerInput(dt) {

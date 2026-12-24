@@ -133,6 +133,7 @@ export class RaceHud {
 
     if (player.boostTimer > 0) {
       this.elBoostTag.classList.remove('hidden');
+      this.elBoostTag.textContent = player.comboCount >= 2 ? `⚡ DRIFT COMBO x${player.comboCount}!` : '⚡ BOOST SURGE!';
       this.elDriftBadge.textContent = player.shieldTimer > 0 ? 'AEGIS BOOST!' : 'TURBO SURGE!';
       this.elDriftBadge.dataset.tier = 'boost';
     } else if (player.driftDir !== 0) {

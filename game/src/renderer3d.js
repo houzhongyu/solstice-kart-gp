@@ -483,16 +483,30 @@ export class Renderer3D {
       return;
     }
 
-    // Dynamic racing chase camera: widens FOV & pulls slightly back during boost, swings wide in drifts!
+    // Dynamic racing chase camera with 3 selectable views: 'chase', 'wide', and 'bumper'.
+    const camMode = this.cameraMode ?? 'chase';
     const boosting = playerKart.boostTimer > 0;
-    const targetFov = boosting ? 70 : (playerKart.airborne ? 65 : 58);
+    const baseFov = camMode === 'wide' ? 66 : (camMode === 'bumper' ? 68 : 58);
+    const targetFov = boosting ? baseFov + 11 : (playerKart.airborne ? baseFov + 6 : baseFov);
     this.camFov = lerp(this.camFov, targetFov, Math.min(1, dt * 6.5));
 
     const fwd = forwardFromYaw(playerKart.yaw);
     const right = rightFromYaw(playerKart.yaw);
-    const backDist = boosting ? 10.2 : (playerKart.airborne ? 10.6 : 8.9);
-    const camHeight = playerKart.airborne ? 4.8 : 4.05;
-    const driftSwing = -playerKart.driftDir * 1.85;
+    let backDist = boosting ? 10.2 : (playerKart.airborne ? 10.6 : 8.9);
+    let camHeight = playerKart.airborne ? 4.8 : 4.05;
+    let driftSwing = -playerKart.driftDir * 1.85;
+    let targetDist = 11.5;
+
+    if (camMode === 'wide') {
+      backDist += 3.6;
+      camHeight += 1.65;
+      driftSwing *= 1.15;
+    } else if (camMode === 'bumper') {
+      backDist = -0.85;
+      camHeight = 1.65;
+      driftSwing = 0;
+      targetDist = 22.0;
+    }
 
     const desiredPos = {
       x: playerKart.pos.x - fwd.x * backDist + right.x * driftSwing,
@@ -500,9 +514,9 @@ export class Renderer3D {
       z: playerKart.pos.z - fwd.z * backDist + right.z * driftSwing,
     };
     const desiredTarget = {
-      x: playerKart.pos.x + fwd.x * 11.5,
-      y: playerKart.pos.y + 1.55,
-      z: playerKart.pos.z + fwd.z * 11.5,
+      x: playerKart.pos.x + fwd.x * targetDist,
+      y: playerKart.pos.y + (camMode === 'bumper' ? 1.45 : 1.55),
+      z: playerKart.pos.z + fwd.z * targetDist,
     };
 
     const smooth = Math.min(1, dt * 11.5);

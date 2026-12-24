@@ -63,6 +63,8 @@ export function createKart(rosterIndex, track) {
     boostBonus: 0,
     boostColor: [1.0, 0.72, 0.15],
     boostCount: 0,
+    comboCount: 0,
+    comboTimer: 0,
 
     // Item & combat state
     item: null,
@@ -94,11 +96,16 @@ export function createKart(rosterIndex, track) {
 }
 
 export function triggerBoost(kart, duration, bonus, color = [1.0, 0.74, 0.16], isDriftRelease = false) {
+  if (isDriftRelease) {
+    kart.comboCount = kart.comboTimer > 0 ? Math.min(9, kart.comboCount + 1) : 1;
+    kart.comboTimer = 5.5;
+    kart.boostCount++;
+  }
+  const comboBonus = isDriftRelease ? (kart.comboCount - 1) * 1.8 : 0;
   kart.boostTimer = Math.max(kart.boostTimer, duration);
-  kart.boostBonus = Math.max(kart.boostBonus, bonus);
+  kart.boostBonus = Math.max(kart.boostBonus, bonus + comboBonus);
   kart.boostColor = color;
-  kart.speed = Math.max(kart.speed, KART_SPEC.maxSpeed + bonus * 0.72);
-  if (isDriftRelease) kart.boostCount++;
+  kart.speed = Math.max(kart.speed, KART_SPEC.maxSpeed + (bonus + comboBonus) * 0.72);
 }
 
 export function triggerSingleSpinHit(kart, audio = null) {
@@ -129,6 +136,10 @@ export function stepKartPhysics(kart, input, track, dt, raceTime, events, audio)
 
   if (kart.invulnTimer > 0) kart.invulnTimer = Math.max(0, kart.invulnTimer - dt);
   if (kart.shieldTimer > 0) kart.shieldTimer = Math.max(0, kart.shieldTimer - dt);
+  if (kart.comboTimer > 0) {
+    kart.comboTimer = Math.max(0, kart.comboTimer - dt);
+    if (kart.comboTimer <= 0) kart.comboCount = 0;
+  }
   if (kart.boostTimer > 0) {
     kart.boostTimer = Math.max(0, kart.boostTimer - dt);
     if (kart.boostTimer <= 0) kart.boostBonus = 0;
